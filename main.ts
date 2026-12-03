@@ -1,4 +1,4 @@
-// Sawit Ridge GP — the hand-in program (Node 22, standard library only).
+// Mandalika GP — the hand-in program (Node 22, standard library only).
 // It copies this repository's game/ and screenshots/ to /output and writes
 // /output/dossier.json, the summary the judge reads, with the vendored
 // make.fun library. Outside the grader, MAKEFUN_OUTPUT_DIR stands in for

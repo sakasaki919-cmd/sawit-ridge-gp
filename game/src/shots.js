@@ -33,8 +33,9 @@ export function stageShot(name, race) {
   if (name === 'race' || name === 'duel') {
     race.state = 'racing';
     race.cameraMode = 'follow';
-    // A lap is about 13 seconds, so 22s is mid-race and 34s is the last lap.
-    simulate(race, name === 'duel' ? 34 : 22);
+    // A lap is about 17 seconds (20 for the first, from the grid), so 28s is
+    // mid-race and 46s is the last lap.
+    simulate(race, name === 'duel' ? 46 : 28);
     // The frozen frame never steps the camera, so park it on the player now.
     race.camera = {
       x: race.player.x + Math.cos(race.player.angle) * 70,

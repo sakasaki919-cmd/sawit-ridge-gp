@@ -1,4 +1,4 @@
-// Seeded random numbers for Sawit Ridge GP. One tiny generator (mulberry32) feeds
+// Seeded random numbers for Mandalika GP. One tiny generator (mulberry32) feeds
 // the palm trees, the sand traps and the AI cars' personalities, so the same seed
 // always builds the same circuit — and the same screenshots.
 export function mulberry32(seed) {

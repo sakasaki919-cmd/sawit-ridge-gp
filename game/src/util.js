@@ -1,4 +1,4 @@
-// Small shared helpers for Sawit Ridge GP: clamping, angles, time formatting.
+// Small shared helpers for Mandalika GP: clamping, angles, time formatting.
 // Nothing here touches the DOM, so the race logic stays testable in Node.
 export function clamp(value, min, max) {
   return value < min ? min : value > max ? max : value;

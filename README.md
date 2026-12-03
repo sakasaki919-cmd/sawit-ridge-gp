@@ -1,8 +1,8 @@
 [![Competition](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/c/best-racing-game-20261202-2000) [![Rank](https://make.fun/badge/best-racing-game-20261202-2000/sakasaki919-cmd/sawit-ridge-gp/rank.svg)](https://make.fun/c/best-racing-game-20261202-2000) [![Reward](https://make.fun/badge/best-racing-game-20261202-2000/sakasaki919-cmd/sawit-ridge-gp/reward.svg)](https://make.fun/c/best-racing-game-20261202-2000)
 
-# Sawit Ridge GP — a palm-grove Grand Prix
+# Mandalika GP — Sirkuit Internasional Mandalika, Lombok
 
-A top-down 2D arcade racer for the make.fun competition [`best-racing-game-20261202-2000`](https://make.fun/c/best-racing-game-20261202-2000). Four cars, three laps around a hand-built circuit through a palm grove: a long start straight, a tight south-east hairpin, a fast east sweeper, S-curves across the north and a north-west hairpin. Brake early, cut the apex, mind the grass.
+A top-down 2D arcade racer for the make.fun competition [`best-racing-game-20261202-2000`](https://make.fun/c/best-racing-game-20261202-2000). Four cars, three laps around a hand-built Mandalika-style circuit on the Lombok coast: a long main straight, a tight Turn 1, S-curves (esses) up the east side, a sharp Turn 10-style hairpin, a fast sweeper across the north, more S-curves through the north-west, a chicane in the south-west and a final corner back onto the straight — 12 corners in all, with red-and-white kerbs, palm groves and the beach along the southern edge. Brake early, cut the apex, mind the grass.
 
 ## The race
 

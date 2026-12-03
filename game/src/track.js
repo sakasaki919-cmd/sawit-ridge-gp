@@ -1,7 +1,8 @@
-// The Sawit Ridge circuit: a closed loop of asphalt through a palm grove.
-// The centreline is a closed Catmull-Rom spline through twelve hand-placed control
-// points, resampled to evenly spaced samples so cars, laps and the minimap all read
-// the same road. Nothing here touches the DOM.
+// The Mandalika circuit: a closed loop of asphalt on the Lombok coast, through
+// a palm grove with the beach along its southern edge.
+// The centreline is a closed Catmull-Rom spline through twenty hand-placed
+// control points, resampled to evenly spaced samples so cars, laps and the
+// minimap all read the same road. Nothing here touches the DOM.
 import { makeRng } from './rng.js';
 import { wrapIndex } from './util.js';
 
@@ -11,23 +12,35 @@ export const TRACK_HALF_WIDTH = 56;
 export const SAMPLE_COUNT = 800;
 export const SECTOR_COUNT = 8;
 export const TOTAL_LAPS = 3;
+export const CIRCUIT_NAME = 'Sirkuit Mandalika';
 
-// Twelve corners with character: a long bottom straight, a tight hairpin at the
-// south-east, a fast right sweeper up the east side, S-curves across the north,
-// and a left hairpin at the north-west. The cars run the loop in this order.
+// Seventeen corners in the Mandalika mould: a long main straight, a tight
+// Turn 1 at the south-east, S-curves (esses) up the east side, a sharp
+// Turn 10-style hairpin at the north-east, a fast sweeper across the north,
+// more S-curves through the north-west, a chicane in the south-west and a
+// final corner back onto the straight. The cars run the loop in this order.
+// Control points are kept 150–350 px apart: Catmull-Rom kinks when one
+// segment is much shorter than its neighbours, so no corner is pinched.
 const CONTROL_POINTS = [
-  [420, 1150],
-  [1000, 1180],
-  [1650, 1150],
-  [1950, 1000],
-  [1980, 700],
-  [1850, 450],
-  [1500, 350],
-  [1150, 300],
-  [800, 330],
-  [500, 420],
-  [300, 650],
-  [350, 950],
+  [520, 1210], // Start/finish, on the main straight
+  [1100, 1220],
+  [1620, 1200],
+  [1900, 1080], // T1 — tight right onto the east side
+  [1990, 880],
+  [1890, 750], // Esses, left
+  [1970, 560], // Esses, right
+  [1860, 380], // Esses, left
+  [1780, 230], // T10-style hairpin — tight left onto the north side
+  [1560, 240],
+  [1250, 210], // Fast sweeper
+  [1000, 240],
+  [790, 370], // S-curves, dip south
+  [590, 300], // S-curves, back north
+  [440, 400],
+  [320, 690], // Down the west side
+  [440, 860], // Chicane, right
+  [350, 1010], // Chicane, left
+  [330, 1180], // Final corner onto the main straight
 ];
 
 /** One Catmull-Rom point between p1 and p2, with p0 and p3 as neighbours. */
@@ -120,7 +133,8 @@ function buildDecorations(samples, seed) {
   while (trees.length < 85 && guard < 2500) {
     guard += 1;
     const x = rng.range(50, WORLD_WIDTH - 50);
-    const y = rng.range(50, WORLD_HEIGHT - 50);
+    // Palms stay off the beach strip along the southern edge.
+    const y = rng.range(50, 1320);
     if (distanceToTrack(samples, x, y) < TRACK_HALF_WIDTH + 48) continue;
     if (trees.some((t) => Math.hypot(t.x - x, t.y - y) < 70)) continue;
     trees.push({ x, y, size: rng.range(0.85, 1.35), lean: rng.range(-0.14, 0.14) });

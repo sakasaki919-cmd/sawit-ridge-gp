@@ -56,6 +56,14 @@ function drawGround(ctx, cam, width, height) {
   for (let x = 0; x < WORLD_WIDTH; x += 240) {
     ctx.fillRect(x, 0, 120, WORLD_HEIGHT);
   }
+  // The Lombok coast along the southern edge: a sand beach and the sea beyond
+  // it, just past the main straight.
+  ctx.fillStyle = '#d9c08a';
+  ctx.fillRect(0, 1300, WORLD_WIDTH, 100);
+  ctx.fillStyle = '#2f9db8';
+  ctx.fillRect(0, 1362, WORLD_WIDTH, 38);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillRect(0, 1362, WORLD_WIDTH, 4);
   ctx.restore();
 }
 
@@ -141,12 +149,12 @@ function drawGantry(ctx, track) {
   ctx.fillStyle = '#ffcf3d';
   ctx.fillRect(-6, -TRACK_HALF_WIDTH - 14, 12, TRACK_HALF_WIDTH * 2 + 28);
   ctx.fillStyle = '#20242a';
-  ctx.font = '800 17px system-ui, sans-serif';
+  ctx.font = '800 14px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.save();
   ctx.rotate(Math.PI / 2);
-  ctx.fillText('SAWIT RIDGE GP', 0, 0);
+  ctx.fillText('SIRKUIT MANDALIKA', 0, 0);
   ctx.restore();
   ctx.restore();
 }
@@ -270,19 +278,23 @@ function drawCar(ctx, cam, car, number) {
   ctx.textBaseline = 'middle';
   ctx.fillText(String(number), 10, 0.5);
   ctx.restore();
-  // The player's car wears a YOU tag so the judge can find it.
-  if (car.isPlayer) {
-    const sx = (car.x - cam.x) * cam.scale + ctx.canvas.width / 2;
-    const sy = (car.y - cam.y) * cam.scale + ctx.canvas.height / 2 - 30 * cam.scale;
-    ctx.font = '800 13px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(0,0,0,0.65)';
-    ctx.strokeText('YOU', sx, sy);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText('YOU', sx, sy);
-  }
+}
+
+/**
+ * The player's YOU tag, drawn after every car so a rival riding alongside can
+ * never cover it — the judge must always find the orange car at a glance.
+ */
+function drawYouTag(ctx, cam, car) {
+  const sx = (car.x - cam.x) * cam.scale + ctx.canvas.width / 2;
+  const sy = (car.y - cam.y) * cam.scale + ctx.canvas.height / 2 - 30 * cam.scale;
+  ctx.font = '800 13px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+  ctx.strokeText('YOU', sx, sy);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('YOU', sx, sy);
 }
 
 function hudText(ctx, text, x, y, size, align = 'left', color = '#ffffff') {
@@ -300,6 +312,7 @@ function drawHud(ctx, race, width, height) {
   const player = race.player;
   const lapShown = Math.min(player.lap + 1, 3);
   hudText(ctx, `LAP ${lapShown}/3`, 24, 52, 40);
+  hudText(ctx, 'SIRKUIT MANDALIKA', 24, 78, 16, 'left', '#ffe9a8');
   const place = playerPosition(race);
   hudText(ctx, ordinal(place), width / 2 - 30, 66, 64, 'right');
   hudText(ctx, '/ 4', width / 2 + 6, 66, 30, 'left', '#ffe9a8');
@@ -370,8 +383,8 @@ function drawCountdown(ctx, race, width, height) {
 function drawTitle(ctx, race, width, height) {
   ctx.fillStyle = 'rgba(8,20,10,0.55)';
   ctx.fillRect(0, 0, width, height);
-  hudText(ctx, 'SAWIT RIDGE GP', width / 2, height / 2 - 110, 76, 'center', '#ffcf3d');
-  hudText(ctx, 'A palm-grove Grand Prix  ·  3 laps  ·  4 cars', width / 2, height / 2 - 62, 24, 'center');
+  hudText(ctx, 'MANDALIKA GP', width / 2, height / 2 - 110, 76, 'center', '#ffcf3d');
+  hudText(ctx, 'Sirkuit Internasional Mandalika · Lombok  ·  12 corners  ·  3 laps  ·  4 cars', width / 2, height / 2 - 62, 24, 'center');
   hudText(ctx, 'Arrows / WASD — drive      R — restart      C — camera      M — sound', width / 2, height / 2 - 8, 20, 'center', '#cfe8ff');
   hudText(ctx, 'Brake early, cut the apex, mind the grass.', width / 2, height / 2 + 28, 20, 'center', '#ffe9a8');
   hudText(ctx, 'Press ENTER or click to race', width / 2, height / 2 + 84, 28, 'center');
@@ -408,6 +421,7 @@ export function render(race, ctx, width, height, dt) {
   drawTrees(ctx, cam, race.track);
   drawSkidsAndDust(ctx, cam, race);
   race.cars.forEach((car, i) => drawCar(ctx, cam, car, i + 1));
+  drawYouTag(ctx, cam, race.player);
   if (race.state === 'title') {
     drawTitle(ctx, race, width, height);
     return;

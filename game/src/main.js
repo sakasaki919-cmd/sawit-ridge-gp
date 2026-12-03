@@ -1,4 +1,4 @@
-// Sawit Ridge GP — boot, keyboard input and the game loop. With ?shot=start,
+// Mandalika GP — boot, keyboard input and the game loop. With ?shot=start,
 // ?shot=race, ?shot=duel or ?shot=finish the page stages one frozen frame for
 // a screenshot instead of starting the loop.
 import { createRace, startRace, updateRace } from './race.js';
